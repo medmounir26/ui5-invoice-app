@@ -1,0 +1,104 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+          xmlns="sap.m"
+          xmlns:f="sap.ui.layout.form"
+          xmlns:core="sap.ui.core"
+          controllerName="com.myorg.myapp.controller.Detail">
+
+<Page title="Détail Facture"
+      showNavButton="true"
+      navButtonPress=".onBack">
+
+    <content>
+
+        <VBox class="sapUiResponsiveMargin">
+
+            <!-- ✅ HEADER -->
+            <ObjectHeader
+                title="{client}"
+                intro="{= 'Facture N° ' + ${id}}"
+                number="{amount}"
+                numberUnit="TND"
+                icon="sap-icon://sales-order"
+                class="sapUiMediumMarginBottom"/>
+
+            <!-- ✅ INFOS PRINCIPALES -->
+            <Panel expandable="true"
+                   expanded="true"
+                   class="sapUiMediumMarginBottom sapUiContentPadding">
+
+                <headerToolbar>
+                    <Toolbar>
+                        <core:Icon src="sap-icon://document-text"/>
+                        <Title text="Informations Facture"/>
+                    </Toolbar>
+                </headerToolbar>
+
+                <content>
+
+                    <f:SimpleForm editable="false"
+                                  layout="ResponsiveGridLayout">
+
+                        <Label text="ID"/>
+                        <Text text="{id}"/>
+
+                        <Label text="Client"/>
+                        <Text text="{client}"/>
+
+                        <Label text="Montant"/>
+                        <Text text="{amount}"/>
+
+                        <Label text="Date facture"/>
+                        <Text text="{date}"/>
+
+                        <Label text="Date limite"/>
+                        <Text text="{dueDate}"/>
+
+                    </f:SimpleForm>
+
+                </content>
+
+            </Panel>
+
+        
+            <Panel expandable="true"
+                   expanded="true"
+                   class="sapUiContentPadding">
+
+                <headerToolbar>
+                    <Toolbar>
+                        <core:Icon src="sap-icon://shipping-status"/>
+                        <Title text="Livraison  Paiement"/>
+                    </Toolbar>
+                </headerToolbar>
+
+                <content>
+
+                    <f:SimpleForm editable="false"
+                                  layout="ResponsiveGridLayout">
+
+                        <Label text="Date livraison"/>
+                        <Text text="{deliveryDate}"/>
+
+                        <Label text="Lieu réception"/>
+                        <Text text="{location}"/>
+
+                        <Label text="Méthode paiement"/>
+                        <Text text="{paymentMethod}"/>
+
+                        <Label text="Statut"/>
+                        <ObjectStatus
+                            text="{status}"
+                            state="{state}"/>
+
+                    </f:SimpleForm>
+
+                </content>
+
+            </Panel>
+
+        </VBox>
+
+    </content>
+
+</Page>
+</mvc:View>

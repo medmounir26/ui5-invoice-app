@@ -1,0 +1,46 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+          xmlns="sap.m"
+          controllerName="com.myorg.myapp.controller.Login">
+
+<Page showHeader="false">
+
+    <content>
+
+        <VBox 
+            justifyContent="Center"
+            alignItems="Center"
+            height="100%"
+            class="sapUiContentPadding">
+
+            <Panel 
+                headerText="Connexion"
+                width="320px"
+                class="sapUiResponsiveMargin">
+
+                <VBox>
+
+                    <Input
+                        placeholder="Nom utilisateur"
+                        value="{/user/name}"
+                        class="sapUiSmallMarginBottom"/>
+
+                    <Input
+                        placeholder="Mot de passe"
+                        type="Password"
+                        value="{/user/password}"
+                        class="sapUiSmallMarginBottom"/>
+
+                    <Button
+                        text="Se connecter"
+                        type="Emphasized"
+                        press=".onLogin"/>
+
+                </VBox>
+
+            </Panel>
+        </VBox>
+
+    </content>
+
+</Page>
+</mvc:View>
